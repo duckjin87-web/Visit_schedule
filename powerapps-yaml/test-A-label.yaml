@@ -1,0 +1,11 @@
+- lblPasteTest:
+    Control: Label@2.5.1
+    Properties:
+      Text: ="붙여넣기 시험 성공 ✓"
+      X: =40
+      Y: =40
+      Width: =500
+      Height: =60
+      Size: =20
+      FontWeight: =FontWeight.Semibold
+      Color: =RGBA(15, 108, 189, 1)

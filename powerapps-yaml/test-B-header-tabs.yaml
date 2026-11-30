@@ -1,0 +1,161 @@
+- lblAppTitle:
+    Control: Label@2.5.1
+    Properties:
+      Text: ="방문예정처"
+      X: =0
+      Y: =0
+      Width: =946
+      Height: =52
+      Fill: =RGBA(15, 108, 189, 1)
+      Color: =Color.White
+      Size: =18
+      FontWeight: =FontWeight.Semibold
+      PaddingLeft: =20
+- lblUser:
+    Control: Label@2.5.1
+    Properties:
+      Text: =User().FullName
+      X: =946
+      Y: =0
+      Width: =420
+      Height: =52
+      Fill: =RGBA(15, 108, 189, 1)
+      Color: =Color.White
+      Align: =Align.Right
+      PaddingRight: =20
+- btnTabNew:
+    Control: Classic/Button@2.2.0
+    Properties:
+      Text: ="① 신규추가"
+      X: =16
+      Y: =52
+      Width: =150
+      Height: =40
+      Size: =12
+      BorderThickness: =0
+      RadiusTopLeft: =0
+      RadiusTopRight: =0
+      RadiusBottomLeft: =0
+      RadiusBottomRight: =0
+      Fill: =If(App.ActiveScreen = NewScreen, RGBA(235, 243, 252, 1), Color.White)
+      Color: =If(App.ActiveScreen = NewScreen, RGBA(15, 108, 189, 1), RGBA(66, 66, 66, 1))
+      FontWeight: =If(App.ActiveScreen = NewScreen, FontWeight.Semibold, FontWeight.Normal)
+      HoverFill: =RGBA(245, 245, 245, 1)
+      HoverColor: =RGBA(36, 36, 36, 1)
+      OnSelect: =Navigate(NewScreen, ScreenTransition.None)
+- btnTabCoord:
+    Control: Classic/Button@2.2.0
+    Properties:
+      Text: ="② 일정조율 (" & CountRows(Filter(방문처, 상태.Value = "일정조율")) & ")"
+      X: =170
+      Y: =52
+      Width: =150
+      Height: =40
+      Size: =12
+      BorderThickness: =0
+      RadiusTopLeft: =0
+      RadiusTopRight: =0
+      RadiusBottomLeft: =0
+      RadiusBottomRight: =0
+      Fill: =If(App.ActiveScreen = CoordScreen, RGBA(235, 243, 252, 1), Color.White)
+      Color: =If(App.ActiveScreen = CoordScreen, RGBA(15, 108, 189, 1), RGBA(66, 66, 66, 1))
+      FontWeight: =If(App.ActiveScreen = CoordScreen, FontWeight.Semibold, FontWeight.Normal)
+      HoverFill: =RGBA(245, 245, 245, 1)
+      HoverColor: =RGBA(36, 36, 36, 1)
+      OnSelect: =Navigate(CoordScreen, ScreenTransition.None)
+- btnTabPlan:
+    Control: Classic/Button@2.2.0
+    Properties:
+      Text: ="③ 방문예정 (" & CountRows(Filter(방문처, 상태.Value = "방문예정")) & ")"
+      X: =324
+      Y: =52
+      Width: =150
+      Height: =40
+      Size: =12
+      BorderThickness: =0
+      RadiusTopLeft: =0
+      RadiusTopRight: =0
+      RadiusBottomLeft: =0
+      RadiusBottomRight: =0
+      Fill: =If(App.ActiveScreen = PlanScreen, RGBA(235, 243, 252, 1), Color.White)
+      Color: =If(App.ActiveScreen = PlanScreen, RGBA(15, 108, 189, 1), RGBA(66, 66, 66, 1))
+      FontWeight: =If(App.ActiveScreen = PlanScreen, FontWeight.Semibold, FontWeight.Normal)
+      HoverFill: =RGBA(245, 245, 245, 1)
+      HoverColor: =RGBA(36, 36, 36, 1)
+      OnSelect: =Navigate(PlanScreen, ScreenTransition.None)
+- btnTabResult:
+    Control: Classic/Button@2.2.0
+    Properties:
+      Text: ="④ 방문결과 (" & CountRows(Filter(방문처, (상태.Value = "방문예정" && 확정방문일 <= Today()) || 상태.Value = "방문완료" || 상태.Value = "CAPA요청")) & ")"
+      X: =478
+      Y: =52
+      Width: =150
+      Height: =40
+      Size: =12
+      BorderThickness: =0
+      RadiusTopLeft: =0
+      RadiusTopRight: =0
+      RadiusBottomLeft: =0
+      RadiusBottomRight: =0
+      Fill: =If(App.ActiveScreen = ResultScreen, RGBA(235, 243, 252, 1), Color.White)
+      Color: =If(App.ActiveScreen = ResultScreen, RGBA(15, 108, 189, 1), RGBA(66, 66, 66, 1))
+      FontWeight: =If(App.ActiveScreen = ResultScreen, FontWeight.Semibold, FontWeight.Normal)
+      HoverFill: =RGBA(245, 245, 245, 1)
+      HoverColor: =RGBA(36, 36, 36, 1)
+      OnSelect: =Navigate(ResultScreen, ScreenTransition.None)
+- btnTabList:
+    Control: Classic/Button@2.2.0
+    Properties:
+      Text: ="전체업체"
+      X: =652
+      Y: =52
+      Width: =150
+      Height: =40
+      Size: =12
+      BorderThickness: =0
+      RadiusTopLeft: =0
+      RadiusTopRight: =0
+      RadiusBottomLeft: =0
+      RadiusBottomRight: =0
+      Fill: =If(App.ActiveScreen = ListScreen, RGBA(235, 243, 252, 1), Color.White)
+      Color: =If(App.ActiveScreen = ListScreen, RGBA(15, 108, 189, 1), RGBA(66, 66, 66, 1))
+      FontWeight: =If(App.ActiveScreen = ListScreen, FontWeight.Semibold, FontWeight.Normal)
+      HoverFill: =RGBA(245, 245, 245, 1)
+      HoverColor: =RGBA(36, 36, 36, 1)
+      OnSelect: =Navigate(ListScreen, ScreenTransition.None)
+- btnTabStats:
+    Control: Classic/Button@2.2.0
+    Properties:
+      Text: ="통계"
+      X: =806
+      Y: =52
+      Width: =150
+      Height: =40
+      Size: =12
+      BorderThickness: =0
+      RadiusTopLeft: =0
+      RadiusTopRight: =0
+      RadiusBottomLeft: =0
+      RadiusBottomRight: =0
+      Fill: =If(App.ActiveScreen = StatsScreen, RGBA(235, 243, 252, 1), Color.White)
+      Color: =If(App.ActiveScreen = StatsScreen, RGBA(15, 108, 189, 1), RGBA(66, 66, 66, 1))
+      FontWeight: =If(App.ActiveScreen = StatsScreen, FontWeight.Semibold, FontWeight.Normal)
+      HoverFill: =RGBA(245, 245, 245, 1)
+      HoverColor: =RGBA(36, 36, 36, 1)
+      OnSelect: =Navigate(StatsScreen, ScreenTransition.None)
+- recTabLine:
+    Control: Rectangle@2.3.0
+    Properties:
+      X: =Switch(App.ActiveScreen, NewScreen, 16, CoordScreen, 170, PlanScreen, 324, ResultScreen, 478, ListScreen, 652, 806)
+      Y: =92
+      Width: =150
+      Height: =4
+      Fill: =RGBA(15, 108, 189, 1)
+- recTabBottom:
+    Control: Rectangle@2.3.0
+    Properties:
+      X: =0
+      Y: =96
+      Width: =1366
+      Height: =1
+      Fill: =RGBA(224, 224, 224, 1)

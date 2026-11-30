@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="data:,">
+<title>Power Apps 코드 붙여넣기 시험</title>
+<style>
+:root{--bg:#F5F6F8;--sf:#fff;--ink:#1B1D22;--ink2:#4B5160;--ink3:#868C99;--line:#E2E4E9;--brand:#0F6CBD;--bw:#EAF2FB;--ok:#0E7A3A;--okw:#E8F6EE;--warn:#9A5B00;--warnw:#FDF4E3;--code:#F4F6FA;--font:"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;--mono:Consolas,"D2Coding",Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111317;--sf:#1A1D23;--ink:#E9EBEF;--ink2:#B3B8C3;--ink3:#7F8592;--line:#2B3038;--brand:#5AA2EA;--bw:#162A40;--ok:#4CC28A;--okw:#14291E;--warn:#E3A64B;--warnw:#2B2313;--code:#161A21}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.65}
+.wrap{max-width:920px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.lead{color:var(--ink2);margin:6px 0 18px}
+section{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:16px}
+h2{font-size:18px;font-weight:800;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+h2 .no{background:var(--brand);color:#fff;border-radius:6px;font-size:13px;padding:2px 9px}
+ol{margin-left:22px;display:grid;gap:6px}
+.path{background:var(--bw);color:var(--brand);border-radius:5px;padding:1px 6px;font-weight:600;font-size:14px}
+.tip,.warn,.ok{border-left:4px solid;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14px}
+.tip{background:var(--bw);border-color:var(--brand)} .warn{background:var(--warnw);border-color:var(--warn)} .ok{background:var(--okw);border-color:var(--ok)}
+.cb{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:12px 0}
+.cbh{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--code);border-bottom:1px solid var(--line)}
+.cbh b{flex:1;font-size:14px}
+pre{font-family:var(--mono);font-size:12.5px;line-height:1.5;padding:12px;overflow:auto;max-height:360px;background:var(--sf);white-space:pre}
+.cp{border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:6px;padding:5px 14px;font-weight:700;font-size:13px;cursor:pointer;font-family:var(--font)}
+.cp.done{background:var(--ok);border-color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{color:var(--ink2);font-size:13px}
+code{font-family:var(--mono);background:var(--code);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:.9em}
+a{color:var(--brand)}
+</style></head><body><div class="wrap">
+<h1>Power Apps 코드 붙여넣기 시험</h1>
+<p class="lead">컨트롤을 하나씩 넣지 않고 <b>코드(YAML)를 복사해 붙여 넣어</b> 화면을 만드는 방법이 회사 Power Apps에서 되는지 확인하는 시험입니다. 시험 A(레이블 1개)로 기능이 되는지 보고, 되면 시험 B(머리글 + 탭 6개)를 붙여 넣습니다. 결과를 알려 주시면 나머지 6개 화면 코드를 이어서 만들겠습니다.</p>
+
+<section>
+<h2><span class="no">0</span>준비</h2>
+<ol>
+<li><a href="powerapps-desktop-guide.html#s4">데스크톱 안내서 4단계</a>까지 해 둡니다: 빈 앱(태블릿) 만들기, <b>방문처</b> 등 목록 연결, 화면 6개 이름 바꾸기(<code>NewScreen</code>, <code>CoordScreen</code>, <code>PlanScreen</code>, <code>ResultScreen</code>, <code>ListScreen</code>, <code>StatsScreen</code>).</li>
+<li>시험 B의 수식이 이 화면 이름과 <b>방문처</b> 목록을 씁니다. 아직 없으면 붙여 넣은 뒤 빨간 밑줄이 생기지만, 만들고 나면 저절로 사라집니다.</li>
+</ol>
+</section>
+
+<section>
+<h2><span class="no">A</span>시험 A — 레이블 1개 (기능이 되는지 확인)</h2>
+<ol>
+<li>아래 <b>코드 복사</b>를 누릅니다.</li>
+<li>Power Apps Studio 왼쪽 <b>트리 뷰</b>에서 <b>NewScreen</b>을 클릭합니다.</li>
+<li><b>Ctrl+V</b>를 누릅니다. 아무 일도 없으면 NewScreen 이름 옆 <span class="path">⋯</span>(또는 마우스 오른쪽 단추)에서 <span class="path">코드 붙여넣기 <small>(Paste code)</small></span>를 찾아 누릅니다.</li>
+<li>화면 왼쪽 위에 파란 글자 <b>"붙여넣기 시험 성공 ✓"</b>이 보이면 성공입니다. 확인 뒤 그 레이블은 지워도 됩니다.</li>
+</ol>
+<div class="cb"><div class="cbh"><b>시험 A · 레이블 1개</b><button type="button" class="cp" data-target="codeA">코드 복사</button></div><pre id="codeA">- lblPasteTest:
+    Control: Label@2.5.1
+    Properties:
+      Text: =&quot;붙여넣기 시험 성공 ✓&quot;
+      X: =40
+      Y: =40
+      Width: =500
+      Height: =60
+      Size: =20
+      FontWeight: =FontWeight.Semibold
+      Color: =RGBA(15, 108, 189, 1)</pre></div>
+<details style="margin-top:8px"><summary style="cursor:pointer;font-size:14px;color:var(--ink2)">오류에 "버전(version)" 이야기가 나오면 — 버전 없는 코드로 다시 시험</summary>
+<div class="cb"><div class="cbh"><b>시험 A′ · 버전 표시 없이</b><button type="button" class="cp" data-target="codeA2">코드 복사</button></div><pre id="codeA2">- lblPasteTest:
+    Control: Label
+    Properties:
+      Text: =&quot;붙여넣기 시험 성공 ✓&quot;
+      X: =40
+      Y: =40
+      Width: =500
+      Height: =60
+      Size: =20
+      FontWeight: =FontWeight.Semibold
+      Color: =RGBA(15, 108, 189, 1)</pre></div></details>
+</section>
+
+<section>
+<h2><span class="no">B</span>시험 B — 머리글 + 탭 6개 (컨트롤 10개)</h2>
+<p>시험 A가 되면 같은 방법으로 <b>NewScreen</b>에 붙여 넣습니다. 안내서 5단계의 머리글 · 탭과 같은 모양이며, 붙여넣기에서 컨트롤 순서 문제로 서로 가리지 않도록 <b>겹치는 컨트롤이 없게</b> 조금 바꿨습니다(파란 띠를 레이블 두 개로, 탭 높이 40).</p>
+<div class="cb"><div class="cbh"><b>시험 B · 머리글 + 탭 6개</b><button type="button" class="cp" data-target="codeB">코드 복사</button></div><pre id="codeB">- lblAppTitle:
+    Control: Label@2.5.1
+    Properties:
+      Text: =&quot;방문예정처&quot;
+      X: =0
+      Y: =0
+      Width: =946
+      Height: =52
+      Fill: =RGBA(15, 108, 189, 1)
+      Color: =Color.White
+      Size: =18
+      FontWeight: =FontWeight.Semibold
+      PaddingLeft: =20
+- lblUser:
+    Control: Label@2.5.1
+    Properties:
+      Text: =User().FullName
+      X: =946
+      Y: =0
+      Width: =420
+      Height: =52
+      Fill: =RGBA(15, 108, 189, 1)
+      Color: =Color.White
+      Align: =Align.Right
+      PaddingRight: =20
+- btnTabNew:
+    Control: Classic/Button@2.2.0
+    Properties:
+      Text: =&quot;① 신규추가&quot;
+      X: =16
+      Y: =52
+      Width: =150
+      Height: =40
+      Size: =12
+      BorderThickness: =0
+      RadiusTopLeft: =0
+      RadiusTopRight: =0
+      RadiusBottomLeft: =0
+      RadiusBottomRight: =0
+      Fill: =If(App.ActiveScreen = NewScreen, RGBA(235, 243, 252, 1), Color.White)
+      Color: =If(App.ActiveScreen = NewScreen, RGBA(15, 108, 189, 1), RGBA(66, 66, 66, 1))
+      FontWeight: =If(App.ActiveScreen = NewScreen, FontWeight.Semibold, FontWeight.Normal)
+      HoverFill: =RGBA(245, 245, 245, 1)
+      HoverColor: =RGBA(36, 36, 36, 1)
+      OnSelect: =Navigate(NewScreen, ScreenTransition.None)
+- btnTabCoord:
+    Control: Classic/Button@2.2.0
+    Properties:
+      Text: =&quot;② 일정조율 (&quot; &amp; CountRows(Filter(방문처, 상태.Value = &quot;일정조율&quot;)) &amp; &quot;)&quot;
+      X: =170
+      Y: =52
+      Width: =150
+      Height: =40
+      Size: =12
+      BorderThickness: =0
+      RadiusTopLeft: =0
+      RadiusTopRight: =0
+      RadiusBottomLeft: =0
+      RadiusBottomRight: =0
+      Fill: =If(App.ActiveScreen = CoordScreen, RGBA(235, 243, 252, 1), Color.White)
+      Color: =If(App.ActiveScreen = CoordScreen, RGBA(15, 108, 189, 1), RGBA(66, 66, 66, 1))
+      FontWeight: =If(App.ActiveScreen = CoordScreen, FontWeight.Semibold, FontWeight.Normal)
+      HoverFill: =RGBA(245, 245, 245, 1)
+      HoverColor: =RGBA(36, 36, 36, 1)
+      OnSelect: =Navigate(CoordScreen, ScreenTransition.None)
+- btnTabPlan:
+    Control: Classic/Button@2.2.0
+    Properties:
+      Text: =&quot;③ 방문예정 (&quot; &amp; CountRows(Filter(방문처, 상태.Value = &quot;방문예정&quot;)) &amp; &quot;)&quot;
+      X: =324
+      Y: =52
+      Width: =150
+      Height: =40
+      Size: =12
+      BorderThickness: =0
+      RadiusTopLeft: =0
+      RadiusTopRight: =0
+      RadiusBottomLeft: =0
+      RadiusBottomRight: =0
+      Fill: =If(App.ActiveScreen = PlanScreen, RGBA(235, 243, 252, 1), Color.White)
+      Color: =If(App.ActiveScreen = PlanScreen, RGBA(15, 108, 189, 1), RGBA(66, 66, 66, 1))
+      FontWeight: =If(App.ActiveScreen = PlanScreen, FontWeight.Semibold, FontWeight.Normal)
+      HoverFill: =RGBA(245, 245, 245, 1)
+      HoverColor: =RGBA(36, 36, 36, 1)
+      OnSelect: =Navigate(PlanScreen, ScreenTransition.None)
+- btnTabResult:
+    Control: Classic/Button@2.2.0
+    Properties:
+      Text: =&quot;④ 방문결과 (&quot; &amp; CountRows(Filter(방문처, (상태.Value = &quot;방문예정&quot; &amp;&amp; 확정방문일 &lt;= Today()) || 상태.Value = &quot;방문완료&quot; || 상태.Value = &quot;CAPA요청&quot;)) &amp; &quot;)&quot;
+      X: =478
+      Y: =52
+      Width: =150
+      Height: =40
+      Size: =12
+      BorderThickness: =0
+      RadiusTopLeft: =0
+      RadiusTopRight: =0
+      RadiusBottomLeft: =0
+      RadiusBottomRight: =0
+      Fill: =If(App.ActiveScreen = ResultScreen, RGBA(235, 243, 252, 1), Color.White)
+      Color: =If(App.ActiveScreen = ResultScreen, RGBA(15, 108, 189, 1), RGBA(66, 66, 66, 1))
+      FontWeight: =If(App.ActiveScreen = ResultScreen, FontWeight.Semibold, FontWeight.Normal)
+      HoverFill: =RGBA(245, 245, 245, 1)
+      HoverColor: =RGBA(36, 36, 36, 1)
+      OnSelect: =Navigate(ResultScreen, ScreenTransition.None)
+- btnTabList:
+    Control: Classic/Button@2.2.0
+    Properties:
+      Text: =&quot;전체업체&quot;
+      X: =652
+      Y: =52
+      Width: =150
+      Height: =40
+      Size: =12
+      BorderThickness: =0
+      RadiusTopLeft: =0
+      RadiusTopRight: =0
+      RadiusBottomLeft: =0
+      RadiusBottomRight: =0
+      Fill: =If(App.ActiveScreen = ListScreen, RGBA(235, 243, 252, 1), Color.White)
+      Color: =If(App.ActiveScreen = ListScreen, RGBA(15, 108, 189, 1), RGBA(66, 66, 66, 1))
+      FontWeight: =If(App.ActiveScreen = ListScreen, FontWeight.Semibold, FontWeight.Normal)
+      HoverFill: =RGBA(245, 245, 245, 1)
+      HoverColor: =RGBA(36, 36, 36, 1)
+      OnSelect: =Navigate(ListScreen, ScreenTransition.None)
+- btnTabStats:
+    Control: Classic/Button@2.2.0
+    Properties:
+      Text: =&quot;통계&quot;
+      X: =806
+      Y: =52
+      Width: =150
+      Height: =40
+      Size: =12
+      BorderThickness: =0
+      RadiusTopLeft: =0
+      RadiusTopRight: =0
+      RadiusBottomLeft: =0
+      RadiusBottomRight: =0
+      Fill: =If(App.ActiveScreen = StatsScreen, RGBA(235, 243, 252, 1), Color.White)
+      Color: =If(App.ActiveScreen = StatsScreen, RGBA(15, 108, 189, 1), RGBA(66, 66, 66, 1))
+      FontWeight: =If(App.ActiveScreen = StatsScreen, FontWeight.Semibold, FontWeight.Normal)
+      HoverFill: =RGBA(245, 245, 245, 1)
+      HoverColor: =RGBA(36, 36, 36, 1)
+      OnSelect: =Navigate(StatsScreen, ScreenTransition.None)
+- recTabLine:
+    Control: Rectangle@2.3.0
+    Properties:
+      X: =Switch(App.ActiveScreen, NewScreen, 16, CoordScreen, 170, PlanScreen, 324, ResultScreen, 478, ListScreen, 652, 806)
+      Y: =92
+      Width: =150
+      Height: =4
+      Fill: =RGBA(15, 108, 189, 1)
+- recTabBottom:
+    Control: Rectangle@2.3.0
+    Properties:
+      X: =0
+      Y: =96
+      Width: =1366
+      Height: =1
+      Fill: =RGBA(224, 224, 224, 1)</pre></div>
+<div class="ok"><b>성공 확인</b> ① 화면 위에 파란 머리글과 오른쪽에 내 이름 ② 그 아래 탭 6개 ③ <b>F5</b>(미리 보기)에서 탭을 누르면 화면이 바뀌고 파란 밑줄이 따라옴 ④ ②·③·④ 탭에 괄호 숫자.</div>
+<div class="tip"><b>다른 화면에도 복사</b> 성공하면 트리 뷰에서 붙은 10개를 Ctrl+클릭으로 모두 선택 → Ctrl+C → 나머지 5개 화면에 Ctrl+V (안내서 5-1과 같음).</div>
+</section>
+
+<section>
+<h2><span class="no">!</span>안 될 때 알려 주실 것</h2>
+<table><thead><tr><th>증상</th><th>알려 주실 내용</th></tr></thead><tbody>
+<tr><td>오른쪽 단추 메뉴에 <b>코드 복사 · 코드 붙여넣기</b>가 아예 없음</td><td>"메뉴 없음"이라고만 알려 주세요. Power Apps 버전이나 회사 설정 문제라, 그때는 안내서대로 만드는 방법으로 갑니다.</td></tr>
+<tr><td>붙여넣기 오류 창이 뜸</td><td>오류 문장을 그대로 복사하거나 화면 캡처해서 보내 주세요.</td></tr>
+<tr><td>붙긴 했는데 모양이 다름</td><td>화면 캡처를 보내 주세요.</td></tr>
+<tr><td>(가장 도움이 됨) 회사 Power Apps의 실제 코드 형식</td><td>아무 화면에 <b>레이블 하나 · 단추 하나</b>를 직접 넣고, 둘을 함께 선택 → 마우스 오른쪽 → <span class="path">코드 복사 <small>(Copy code)</small></span> → 메모장에 붙여 넣은 내용을 보내 주세요. 이걸 보면 나머지 화면 코드를 회사 버전에 정확히 맞출 수 있습니다.</td></tr>
+</tbody></table>
+<div class="warn"><b>참고</b> 이 코드는 Microsoft가 안내한 Power Apps 코드 형식(YAML)에 맞춰 만들었지만, 실제 Power Apps Studio에서는 아직 확인하지 못했습니다. 시험 A로 먼저 확인하는 이유입니다.</div>
+</section>
+<p style="font-size:12px;color:var(--ink3)">같은 코드는 저장소의 <code>powerapps-yaml/</code> 폴더에 파일(test-A-label.yaml, test-B-header-tabs.yaml)로도 있습니다.</p>
+</div>
+<script>
+document.addEventListener("click",async e=>{const b=e.target.closest(".cp");if(!b)return;const t=document.getElementById(b.dataset.target).textContent;
+ try{await navigator.clipboard.writeText(t);}catch(_){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(__){}a.remove();}
+ const o=b.textContent;b.textContent="복사됨";b.classList.add("done");setTimeout(()=>{b.textContent=o;b.classList.remove("done");},1200);});
+</script></body></html>
